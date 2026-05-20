@@ -1,0 +1,18 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <app-sturndet-form
+            (emitupdatedobj)="getupdatedstd($event)"
+            [geteditobj]="editstd"
+            (emitnewobj)="getnewobj($event)"
+            ></app-sturndet-form>
+        </div>
+        <div class="col-md-8">
+            <app-student-list
+            (emideditstd)="geteditstd($event)"
+            (emitremoveId)="getRemoveId($event)"
+            [stddata]="stdarr"
+            ></app-student-list>
+        </div>
+    </div>
+</div>

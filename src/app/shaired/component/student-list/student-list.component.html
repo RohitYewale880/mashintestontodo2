@@ -1,0 +1,35 @@
+<mat-card>
+    <div class="table-responsive">
+        <table class="table table-bordered" *ngIf="stddata.length > 0; else Nodata">
+            <thead>
+                <tr class="text-center">
+                    <th>Sr. no.</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Is Active</th>
+                    <th>Edit</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <thead>
+                <tr *ngFor="let std of stddata; index as i; trackBy:trackByfun">
+                    <td>{{i + 1}}</td>
+                    <td>{{std.fname}} {{std.lname}}</td>
+                    <td>{{std.email}}</td>
+                    <td>{{std.contact}}</td>
+                    <td class="text-center"><mat-checkbox [checked]="std.isActive"></mat-checkbox></td>
+                    <td><button 
+                        (click)="onEdit(std)"
+                        mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button></td>
+                    <td><button 
+                        (click)="onRemove(std.id)"
+                        mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button></td>
+                </tr>
+            </thead>
+        </table>
+        <ng-template #Nodata>
+            <p class="alert alert-info">No student is added yet!!!</p>
+        </ng-template>
+    </div>
+</mat-card>
